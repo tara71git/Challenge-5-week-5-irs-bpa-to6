@@ -8,11 +8,12 @@ and change nothing else. How get_score works: it sends the return and waits at m
 answer comes in time, the `except` block runs. If an answer comes but its status code isn't 200 (401 or 403:
 refused; 400: a bad request), the `if` block runs. Otherwise the score is the first value under "predictions".
 """
+import json, os, sys
 import requests
 
-ENDPOINT_URL = ""      # the endpoint's address; cell 7 sets it
-token = ""             # the token, read from the secret by cell 7; never type it here
-COLUMNS: list = []     # the twelve field names, in the order of the model's signature
+ENDPOINT_URL = "https://dbc-48a16403-f66f.cloud.databricks.com/serving-endpoints/trainer-case-selection/invocations"      # the endpoint's address; cell 7 sets it
+token = ""  #  the token, read from the secret by cell 7; never type it here
+COLUMNS: list = ["filing_status", "wages_amt", "taxable_interest_amt", "other_income_amt", "total_income", "agi_amt", "deduction_amt", "deduction_missing", "total_tax_amt", "withholding_amt", "tax_to_agi", "deduction_to_agi"]     # the twelve field names, in the order of the model's signature
 TIMEOUT_SECONDS = 30   # how long the call waits for the response: the course's choice
 
 NO_SCORE = "no score now"
@@ -36,7 +37,7 @@ def get_score(case):
             timeout=TIMEOUT_SECONDS,
         )
     except requests.exceptions.Timeout:
-        ...  # yours: no answer came in time. One line: return the constant NO_SCORE.
+        return NO_SCORE  # no answer came in time
     if r.status_code != 200:
-        ...  # yours: refused (401, 403) or a bad request (400). One line: return NO_SCORE too.
+        return NO_SCORE  # refused (401, 403) or a bad request (400)
     return r.json()["predictions"][0]

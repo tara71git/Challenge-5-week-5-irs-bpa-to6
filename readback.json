@@ -1,0 +1,30 @@
+{
+  "model": "course.learner_07.case_selection_model",
+  "model_description": "This model is designed to assist in the selection of cases for further analysis or review. It predicts the likelihood of a case being relevant or beneficial based on predefined criteria. The primary inputs required for this model include features such as past performance metrics, demographic data, and engagement levels associated with each case. The expected output is a score or classification indicating the relevance of each case, which helps teams prioritize their efforts. This model is appropriate to use in scenarios where there are numerous cases to consider, and a systematic approach to filtering them can improve efficiency in decision-making. Integration into workflows should occur at the initial stages of case review, allowing for a more focused examination of high-scoring cases, thereby optimizing resource allocation and management.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "8742861c6f1d41968a07b74acdc911f4",
+      "description": "Version 1 is active now to use in challenge"
+    },
+    {
+      "version": "2",
+      "run_id": "7128d13f980649d9803bee5d1afab5e8",
+      "description": "Version 2 is not in use. It missed 5 returns with an empty deduction line that version 1 selected. champion is back on version 1."
+    },
+    {
+      "version": "3",
+      "run_id": "8742861c6f1d41968a07b74acdc911f4",
+      "description": ""
+    },
+    {
+      "version": "4",
+      "run_id": "e9e77c2a70594affaa49f23dd53c41ac",
+      "description": "Rolled back because case-review-message.md shows the new version produced incorrect scores due to the missing other income field, causing case ID misclassifications."
+    }
+  ],
+  "read_at": "2026-12-11T15:57:49+00:00"
+}
